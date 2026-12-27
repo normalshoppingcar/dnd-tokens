@@ -1,0 +1,54 @@
+{
+  "x": [
+    {
+      "id": 1,
+      "c": 1,
+      "n": "Brughor Axe-Biter",
+      "cn": "布伦戈·“咬斧者”",
+      "s": 9000,
+      "u": "brughor%20axe-biter_%E8%87%AA%E5%88%B6",
+      "p": 0
+    },
+    {
+      "id": 2,
+      "c": 1,
+      "n": "Don Quixote, the Wandering Avatar",
+      "cn": "堂吉诃德·游历费伦的化身",
+      "s": 9000,
+      "u": "don%20quixote%2C%20the%20wandering%20avatar_%E8%87%AA%E5%88%B6",
+      "p": 0
+    },
+    {
+      "id": 3,
+      "c": 1,
+      "n": "Doubt",
+      "cn": "疑问（绿色的黎明）",
+      "s": 9000,
+      "u": "doubt_%E8%87%AA%E5%88%B6",
+      "p": 0
+    },
+    {
+      "id": 4,
+      "c": 1,
+      "n": "Gundren Rockseeker",
+      "cn": "甘德伦·寻岩者",
+      "s": 9000,
+      "u": "gundren%20rockseeker_%E8%87%AA%E5%88%B6",
+      "p": 0
+    },
+    {
+      "id": 5,
+      "c": 1,
+      "n": "King Grol",
+      "cn": "格罗尔王·克拉莫之主",
+      "s": 9000,
+      "u": "king%20grol_%E8%87%AA%E5%88%B6",
+      "p": 0
+    }
+  ],
+  "m": {
+    "s": {
+      "自制": 9000
+    }
+  }
+}
