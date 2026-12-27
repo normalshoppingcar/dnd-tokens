@@ -4,14 +4,20 @@
       "name": "疑问（绿色的黎明）",
       "ENG_name": "Doubt",
       "tokenHref": {
-  "type": "external",
-  "url": "https://raw.githubusercontent.com/normalshoppingcar/dnd-tokens/main/tokens/ProjectMoon/Lobotomy-Corporation/Tokens/Ordeals/Dawn/doubt-token-512.png"
-},
+        "type": "external",
+        "url": "https://raw.githubusercontent.com/normalshoppingcar/dnd-tokens/main/tokens/ProjectMoon/Lobotomy-Corporation/Tokens/Ordeals/Dawn/doubt-token-512.png"
+      },
       "source": "自制",
       "size": "M",
-      "type": "中型构装生物",
+      "type": "构装生物",
       "alignment": "无阵营",
-      "ac": 15,
+      "ac": [
+        15
+      ],
+      "hp": {
+        "average": 39,
+        "formula": "6d8+12"
+      },
       "speed": {
         "walk": 20
       },
@@ -21,51 +27,50 @@
       "int": 3,
       "wis": 10,
       "cha": 3,
+      "conditionImmune": [
+        "魅惑",
+        "力竭",
+        "中毒"
+      ],
+      "senses": [
+        "黑暗视觉 60 尺"
+      ],
+      "passive": 10,
+      "languages": [],
       "cr": "1/2",
       "trait": [
         {
-          "name": "构装躯体 Construct Body",
+          "name": "构装躯体",
           "entries": [
-            "绿色机械体无需呼吸、进食、饮水或睡眠。此特性不免疫心灵伤害。"
+            "绿色机械体无需呼吸、进食、饮水或睡眠。它不会因此免疫心灵伤害。"
           ]
         },
         {
-          "name": "击倒回响 Knockdown Echo（全场共一次）",
+          "name": "击倒回响（全场共一次）",
           "entries": [
-            "当本场任一绿色机械体的刺刃使一个原本高于0生命值的敌对生物降至0生命值时，触发回响。距离触发者10尺内、仍高于0生命值的其他敌对生物必须进行一次DC 11的感知豁免，豁免失败则受到2（{@damage 1d4}）点心灵伤害，成功则不受伤害。随后全场所有绿色机械体失去此特性。此特性不会对倒地者追加攻击、伤害或死亡豁免失败。"
+            "当任一绿色机械体用「刺刃」将一个生命值高于 0 的敌对生物降至 0 生命值时，触发下列效应。",
+            "{@actsave wis}{@dc 11}，距该机械体 10 尺内、生命值仍高于 0 的每个其他敌对生物。{@actsavefail}目标受到 2（{@damage 1d4}）点心灵伤害。{@actsavesuccess}目标不受伤害。",
+            "随后，场上所有绿色机械体都失去此特性。回响不会对生命值降至 0 的生物追加攻击或伤害，也不会使其死亡豁免失败。"
           ]
         }
       ],
       "action": [
         {
-          "name": "刺刃 Stabbing Blade",
+          "name": "刺刃",
           "entries": [
-            "近战武器攻击：命中{@hit 4}，触及5尺，单一目标。命中：6（{@damage 1d8+2}）点穿刺伤害。"
+            "*近战武器攻击检定* {@hit 4}，触及 5 尺，单一目标。{@h}6（{@damage 1d8+2}）点穿刺伤害。"
           ]
         }
       ],
       "reaction": [
         {
-          "name": "借机攻击 Opportunity Attack",
+          "name": "借机攻击",
           "entries": [
-            "绿色机械体可以使用刺刃进行正常的借机攻击；没有其他反应能力。"
+            "{@acttrigger}一个生物引发绿色机械体的借机攻击。",
+            "{@actresponse}绿色机械体用「刺刃」对该生物发动这次借机攻击。绿色机械体没有其他反应。"
           ]
         }
-      ],
-      "hp": {
-        "average": 39,
-        "formula": "6d8+12"
-      },
-      "conditionImmune": [
-        "charmed",
-        "exhaustion",
-        "poisoned"
-      ],
-      "passive": 10,
-      "senses": [
-        "黑暗视觉60尺"
-      ],
-      "languages": []
+      ]
     }
   ]
 }

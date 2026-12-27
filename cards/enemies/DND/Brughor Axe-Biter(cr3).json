@@ -4,14 +4,20 @@
       "name": "布伦戈·“咬斧者”",
       "ENG_name": "Brughor Axe-Biter",
       "tokenHref": {
-  "type": "external",
-  "url": "https://raw.githubusercontent.com/normalshoppingcar/dnd-tokens/main/tokens/DND/Tokens/Original/brughor-token-512.png"
-},
+        "type": "external",
+        "url": "https://raw.githubusercontent.com/normalshoppingcar/dnd-tokens/main/tokens/DND/Tokens/Original/brughor-token-512.png"
+      },
       "source": "自制",
       "size": "M",
-      "type": "中型类人生物（兽人）",
+      "type": "类人生物（兽人）",
       "alignment": "混乱中立",
-      "ac": 15,
+      "ac": [
+        15
+      ],
+      "hp": {
+        "average": 76,
+        "formula": "9d8+36"
+      },
       "speed": {
         "walk": 30
       },
@@ -21,59 +27,75 @@
       "int": 10,
       "wis": 12,
       "cha": 14,
+      "save": {
+        "str": "+6",
+        "dex": "+6"
+      },
+      "skill": {
+        "athletics": "+6",
+        "intimidation": "+4",
+        "insight": "+3"
+      },
+      "senses": [
+        "黑暗视觉 60 尺"
+      ],
+      "passive": 11,
+      "languages": [
+        "通用语",
+        "兽人语"
+      ],
       "cr": "3",
       "trait": [
         {
-          "name": "兽人血性 Orcish Tenacity（1次/长休）",
+          "name": "兽人血性（1/长休）",
           "entries": [
-            "当布伦戈的生命值降至0但未被直接杀死时，其生命值改为降至1。"
+            "若布伦戈的生命值降至 0 且他未被直接杀死，他的生命值改为降至 1。"
           ]
         },
         {
-          "name": "越战越勇 Battle Fever",
+          "name": "越战越勇",
           "entries": [
-            "当布伦戈当前生命值不高于其生命值上限的一半时，他进行对抗{@condition frightened|PHB|恐慌}状态的豁免检定具有优势，且在自己的每个回合中首次以近战武器攻击命中时，额外造成{@damage 1d4}点与该攻击相同类型的伤害。",
-            "「再来！再来！」"
+            "布伦戈的生命值不超过其生命值上限的一半时，他对抗{@condition frightened|PHB|恐慌}状态的豁免具有优势。若他在自己的每个回合内首次以近战武器攻击命中时满足上述条件，该攻击额外造成 {@damage 1d4} 点同类型伤害。"
           ]
         }
       ],
       "action": [
         {
-          "name": "多重攻击 Multiattack",
+          "name": "多重攻击",
           "entries": [
-            "布伦戈进行两次巨斧攻击。他可以用一次势大力沉替代其中一次巨斧攻击（若该能力可用）。"
+            "布伦戈用「巨斧」发动两次攻击。他可以用「势大力沉」（若可用）替代其中一次攻击。"
           ]
         },
         {
-          "name": "巨斧 Greataxe",
+          "name": "巨斧",
           "entries": [
-            "近战武器攻击：命中{@hit 6}，触及5尺，单一目标。命中：10（{@damage 1d12+4}）点挥砍伤害。"
+            "*近战武器攻击检定* {@hit 6}，触及 5 尺，单一目标。{@h}10（{@damage 1d12+4}）点挥砍伤害。"
           ]
         },
         {
-          "name": "标枪 Javelin",
+          "name": "标枪",
           "entries": [
-            "近战或远程武器攻击：命中{@hit 6}，触及5尺或射程30/120尺，单一目标。命中：7（{@damage 1d6+4}）点穿刺伤害。"
+            "*近战或远程武器攻击检定* {@hit 6}，触及 5 尺或射程 30/120 尺，单一目标。{@h}7（{@damage 1d6+4}）点穿刺伤害。"
           ]
         },
         {
-          "name": "势大力沉 Heavy Blow {@recharge 5}",
+          "name": "势大力沉 {@recharge 5}",
           "entries": [
-            "布伦戈进行一次巨斧攻击。命中时，目标额外受到{@damage 1d8}点钝击伤害。若目标为大型或更小的生物，则必须通过一次DC 14的力量豁免，否则陷入{@condition prone|PHB|倒地}状态。布伦戈可以用此动作替代多重攻击中的一次巨斧攻击。"
+            "布伦戈用「巨斧」发动一次攻击。{@h}目标额外受到 {@damage 1d8} 点钝击伤害。若目标是大型或更小的生物，它还须通过 {@dc 14} 的力量豁免，否则陷入{@condition prone|PHB|倒地}状态。"
           ]
         }
       ],
       "bonus": [
         {
-          "name": "侵略性 Aggressive",
+          "name": "侵略性",
           "entries": [
-            "布伦戈可以向一名他能够看见的敌对生物移动至多等于其移动速度的距离。他必须结束于更接近该敌人的位置。"
+            "布伦戈可以朝他能看见的一个敌对生物移动至多等于自身速度的距离。移动结束时，他必须比移动前更接近该生物。"
           ]
         },
         {
-          "name": "兄弟们！随我上！（1次/短休或长休）",
+          "name": "兄弟们！随我上！（1/短休或长休）",
           "entries": [
-            "布伦戈选择距离自身30尺内至多三名能够听见他的友方生物。每名目标获得{@dice 1d6+2}点临时生命值，并可以立即使用其反应移动至多其移动速度的一半。此次移动不会引发借机攻击。此能力不限制目标的种族。"
+            "布伦戈在 30 尺内选择至多三个能听见他的友方生物，种族不限。每个目标获得 {@dice 1d6+2} 点临时生命值，并可以立即用反应移动至多等于自身速度一半的距离。这次移动不引发借机攻击。"
           ]
         }
       ],
@@ -81,32 +103,22 @@
         {
           "name": "我来！",
           "entries": [
-            "当距离布伦戈5尺内的一名其他友方生物被攻击命中并受到伤害时，布伦戈可以使用反应，使该次攻击对其造成的伤害减少{@dice 1d6+4}点（至多等于目标原本应受到的伤害）。布伦戈自身受到等于实际减免量的同类型伤害；此伤害无法被减免。"
+            "{@acttrigger}距布伦戈 5 尺内的另一个友方生物被一次攻击命中并受到伤害。",
+            "{@actresponse}该次攻击对该生物造成的伤害减少 {@dice 1d6+4} 点，最低降至 0。布伦戈受到等同于实际减免量的同类型伤害。此伤害无法被减免。"
           ]
         }
       ],
-      "legendary": [],
-      "hp": {
-        "average": 76,
-        "formula": "9d8+36"
-      },
-      "save": {
-        "str": "6",
-        "dex": "6"
-      },
-      "skill": {
-        "athletics": "+6",
-        "intimidation": "+4",
-        "insight": "+3"
-      },
-      "passive": 11,
-      "senses": [
-        "黑暗视觉60尺"
-      ],
-      "languages": [
-        "通用语",
-        "兽人语"
-      ]
+      "fluff": {
+        "entries": [
+          {
+            "type": "entries",
+            "name": "越战越勇",
+            "entries": [
+              "「再来！再来！」"
+            ]
+          }
+        ]
+      }
     }
   ]
 }

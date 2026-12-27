@@ -4,14 +4,20 @@
       "name": "甘德伦·寻岩者",
       "ENG_name": "Gundren Rockseeker",
       "tokenHref": {
-  "type": "external",
-  "url": "https://raw.githubusercontent.com/normalshoppingcar/dnd-tokens/main/tokens/DND/Tokens/Original/gundren-rockseeker-token-512.png"
-},
+        "type": "external",
+        "url": "https://raw.githubusercontent.com/normalshoppingcar/dnd-tokens/main/tokens/DND/Tokens/Original/gundren-rockseeker-token-512.png"
+      },
       "source": "自制",
       "size": "M",
-      "type": "中型类人生物（矮人）",
+      "type": "类人生物（矮人）",
       "alignment": "中立善良",
-      "ac": 17,
+      "ac": [
+        17
+      ],
+      "hp": {
+        "average": 37,
+        "formula": "5d8+15"
+      },
       "speed": {
         "walk": 25
       },
@@ -21,78 +27,9 @@
       "int": 13,
       "wis": 12,
       "cha": 12,
-      "cr": "1",
-      "trait": [
-        {
-          "name": "装备 Equipment",
-          "entries": [
-            "甘德伦装备鳞甲、盾牌、战锤与手斧。失去盾牌时，其AC降为15；失去护甲但仍持盾时，其AC为13；两者均失去时，其AC为11。"
-          ]
-        },
-        {
-          "name": "矮人韧性 Dwarven Resilience",
-          "entries": [
-            "甘德伦进行对抗毒素的豁免检定具有优势，且具有毒素伤害抗性。"
-          ]
-        },
-        {
-          "name": "石工知识 Stonecunning",
-          "entries": [
-            "当甘德伦进行与石工制品来源有关的智力（历史）检定时，视为具有历史技能熟练，并在该检定中加入双倍熟练加值（该检定的总加值为+5）。"
-          ]
-        },
-        {
-          "name": "动作如潮 Action Surge（1次/短休或长休）",
-          "entries": [
-            "在自己的回合中，甘德伦可以在常规动作之外再执行一个动作。这不会额外赋予他附赠动作或反应。"
-          ]
-        }
-      ],
-      "action": [
-        {
-          "name": "战锤 Warhammer",
-          "entries": [
-            "近战武器攻击：命中{@hit 4}，触及5尺，单一目标。命中：6（{@damage 1d8+2}）点钝击伤害；或在双手持握战锤时造成7（{@damage 1d10+2}）点钝击伤害。双手持握时不能同时使用盾牌。"
-          ]
-        },
-        {
-          "name": "手斧 Handaxe",
-          "entries": [
-            "近战或远程武器攻击：命中{@hit 4}，触及5尺或射程20/60尺，单一目标。命中：5（{@damage 1d6+2}）点挥砍伤害。"
-          ]
-        },
-        {
-          "name": "徒手打击 Unarmed Strike",
-          "entries": [
-            "近战武器攻击：命中{@hit 4}，触及5尺，单一目标。命中：3点钝击伤害。"
-          ]
-        }
-      ],
-      "bonus": [
-        {
-          "name": "第二风 Second Wind（1次/短休或长休）",
-          "entries": [
-            "甘德伦恢复{@dice 1d10+1}点生命值。"
-          ]
-        }
-      ],
-      "reaction": [
-        {
-          "name": "掩护 Protection",
-          "entries": [
-            "当一名甘德伦能够看见的生物攻击距离甘德伦5尺内、除他自己以外的目标时，若甘德伦持有盾牌，他可以使用反应，使该次攻击检定具有劣势。他必须在攻击检定掷骰前使用此反应。",
-            "「小心！我来挡！」"
-          ]
-        }
-      ],
-      "legendary": [],
-      "hp": {
-        "average": 37,
-        "formula": "5d8+15"
-      },
       "save": {
-        "str": "4",
-        "con": "5"
+        "str": "+4",
+        "con": "+5"
       },
       "skill": {
         "athletics": "+4",
@@ -100,14 +37,89 @@
         "perception": "+3",
         "survival": "+3"
       },
-      "passive": 13,
       "senses": [
-        "黑暗视觉60尺"
+        "黑暗视觉 60 尺"
       ],
+      "passive": 13,
       "languages": [
         "通用语",
         "矮人语"
-      ]
+      ],
+      "cr": "1",
+      "trait": [
+        {
+          "name": "装备",
+          "entries": [
+            "甘德伦装备鳞甲、盾牌、战锤和手斧。穿着鳞甲但未持盾时，他的 AC 为 15。未穿鳞甲时，他的 AC 为 13（持盾）或 11（未持盾）。"
+          ]
+        },
+        {
+          "name": "矮人韧性",
+          "entries": [
+            "甘德伦具有毒素伤害抗性，且对抗毒素的豁免具有优势。"
+          ]
+        },
+        {
+          "name": "石工知识",
+          "entries": [
+            "甘德伦进行与石工制品来源有关的智力（历史）检定时，视为熟练于历史技能，并加上双倍熟练加值（总加值为 +5）。"
+          ]
+        },
+        {
+          "name": "动作如潮（1/短休或长休）",
+          "entries": [
+            "甘德伦可以在自己的回合内额外执行一个动作。他不会因此获得额外的附赠动作或反应。"
+          ]
+        }
+      ],
+      "action": [
+        {
+          "name": "战锤",
+          "entries": [
+            "*近战武器攻击检定* {@hit 4}，触及 5 尺，单一目标。{@h}6（{@damage 1d8+2}）点钝击伤害。若甘德伦双手持握战锤，伤害改为 7（{@damage 1d10+2}）点钝击伤害。双手持握战锤时，他无法使用盾牌。"
+          ]
+        },
+        {
+          "name": "手斧",
+          "entries": [
+            "*近战或远程武器攻击检定* {@hit 4}，触及 5 尺或射程 20/60 尺，单一目标。{@h}5（{@damage 1d6+2}）点挥砍伤害。"
+          ]
+        },
+        {
+          "name": "徒手打击",
+          "entries": [
+            "*近战武器攻击检定* {@hit 4}，触及 5 尺，单一目标。{@h}3 点钝击伤害。"
+          ]
+        }
+      ],
+      "bonus": [
+        {
+          "name": "第二风（1/短休或长休）",
+          "entries": [
+            "甘德伦恢复 {@dice 1d10+1} 点生命值。"
+          ]
+        }
+      ],
+      "reaction": [
+        {
+          "name": "掩护（须持盾）",
+          "entries": [
+            "{@acttrigger}甘德伦能看见的一个生物发动攻击，目标距甘德伦不超过 5 尺，且并非甘德伦本人。",
+            "{@actresponse}甘德伦使该次攻击检定具有劣势。他必须在该检定掷骰前使用此反应。"
+          ]
+        }
+      ],
+      "fluff": {
+        "entries": [
+          {
+            "type": "entries",
+            "name": "掩护",
+            "entries": [
+              "「小心！我来挡！」"
+            ]
+          }
+        ]
+      }
     }
   ]
 }
