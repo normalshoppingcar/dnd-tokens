@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Shopping Cart's Bestiary — a searchable collection of homebrew creatures and NPCs for D&D and OBR Suite. 浏览自创生物与 NPC，检索数据卡，下载 OBR Suite 角色 JSON。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Shopping Cart's Bestiary</title>
+  <link rel="icon" href="./site/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./site/dragon.webp" as="image">
+  <link rel="stylesheet" href="./site/bestiary.css">
+  <script type="module" src="./site/app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="art" aria-hidden="true"></div>
+      <div class="brand">
+        <h1 lang="en">Shopping Cart's <em>Bestiary</em></h1>
+        <nav aria-label="Tools">
+          <button id="library" type="button"></button>
+          <a id="github" href="https://github.com/normalshoppingcar/dnd-tokens" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <button id="language" type="button"></button>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main>
+    <aside id="catalog">
+      <div class="titlebar">
+        <h2 id="catalog-heading"></h2>
+        <button id="favorites" type="button" aria-pressed="false"></button>
+      </div>
+      <div class="tools">
+        <div class="find"><span id="magnify"></span><input type="search" id="query" autocomplete="off" aria-label="搜索" placeholder="搜索中英文名或能力…" spellcheck="false"><kbd>/</kbd></div>
+        <div class="filters">
+          <label><select id="kind" aria-label="生物类型"></select></label>
+          <label><select id="challenge" aria-label="挑战等级"></select></label>
+          <button type="button" id="sort"></button>
+        </div>
+      </div>
+      <div id="summary"><span id="count" role="status"></span><button id="clear" type="button" hidden></button></div>
+      <div id="list" aria-labelledby="catalog-heading"></div>
+    </aside>
+    <article id="card" tabindex="-1"><p class="notice" role="status">正在翻开图鉴…</p></article>
+  </main>
+  <footer><span lang="en">Shopping Cart's Bestiary</span><span id="note"></span></footer>
+  <dialog id="modal"><div id="modal-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>请开启 JavaScript 以读取本资料库。 Please enable JavaScript to browse these stat blocks.</noscript>
+</body>
+</html>

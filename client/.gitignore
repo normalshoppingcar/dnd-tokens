@@ -1,0 +1,6 @@
+repository.local.txt
+*.exe
+*.bak
+*.pdb
+*.log
+*.new
