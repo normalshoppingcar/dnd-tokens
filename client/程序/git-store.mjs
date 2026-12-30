@@ -32,8 +32,9 @@ export class GitStore {
     if (target !== ONLINE && !isAbsolute(target)) throw Error("仅允许指定的 GitHub 仓库或本地测试仓库");
     this.dir = cache;
     this.url = target;
-    this.git = process.platform === "win32" && existsSync("C:\\Program Files\\Git\\cmd\\git.exe") ?
-      "C:\\Program Files\\Git\\cmd\\git.exe" : "git";
+    const roots = [process.env.ProgramFiles, process.env.LOCALAPPDATA && join(process.env.LOCALAPPDATA,"Programs")];
+    this.git = process.platform === "win32" ?
+      roots.filter(p=>p && isAbsolute(p)).map(p=>join(p,"Git","cmd","git.exe")).find(p=>existsSync(p)) || "git" : "git";
     this.env = {...process.env, GIT_TERMINAL_PROMPT:"0", GCM_INTERACTIVE:"Never", GIT_NO_REPLACE_OBJECTS:"1",
       GIT_AUTHOR_NAME:"DND Library Sync", GIT_AUTHOR_EMAIL:(owner || "offline")+"@users.noreply.github.com",
       GIT_COMMITTER_NAME:"DND Library Sync", GIT_COMMITTER_EMAIL:(owner || "offline")+"@users.noreply.github.com"};

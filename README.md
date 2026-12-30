@@ -1,6 +1,6 @@
 # Shopping Cart's Bestiary
 
-[Browse the bestiary](https://normalshoppingcar.github.io/dnd-tokens/) · [Windows sync client](client/README.md) · [中文使用说明](client/使用说明.txt) · [License](LICENSE)
+[Browse the bestiary](https://normalshoppingcar.github.io/dnd-tokens/) · [Windows downloads](https://github.com/normalshoppingcar/dnd-tokens/releases/latest) · [Client source](client/README.md) · [中文使用说明](client/使用说明.txt) · [License](LICENSE)
 
 A searchable collection of homebrew D&D creatures and NPCs for the table. Find a creature by its Chinese or English name, filter by type and challenge rating, roll directly from a stat block, and download a single card for [OBR Suite](https://github.com/FullPeople/obr-suite).
 
@@ -41,6 +41,10 @@ You can also open a creature on the website and choose **Download JSON**. Each f
 </details>
 
 ## Publish cards
+
+**[Download the Windows x64 ZIP (v1.3.0)](https://github.com/normalshoppingcar/dnd-tokens/releases/download/v1.3.0/Shopping-Carts-Bestiary-Sync-v1.3.0-win-x64.zip)** · [SHA-256](https://github.com/normalshoppingcar/dnd-tokens/releases/download/v1.3.0/Shopping-Carts-Bestiary-Sync-v1.3.0-win-x64.zip.sha256) · [Setup guide](client/packaging/START-HERE.txt)
+
+Extract the entire ZIP into a fresh writable folder, then run `Start.exe`. It includes Node.js and a bilingual first-run wizard. Use a personal fork of this repository, 64-bit Windows with .NET Framework 4.8, and [Git for Windows](https://gitforwindows.org/) with Git Credential Manager. No compilation is needed. The tray interface is in Chinese.
 
 The optional [Windows tray app](client/README.md) watches local files, matches images and publishes changes to your own GitHub repository. The public source requires an explicit destination. It includes the C# interface, Node.js worker, PowerShell build script, tests and preview codec.
 

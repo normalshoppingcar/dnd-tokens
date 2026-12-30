@@ -152,9 +152,22 @@ namespace OBRLibrary {
       if (quitting||ui.IsDisposed) return;
       try { ui.BeginInvoke(action); } catch (InvalidOperationException) {}
     }
+    static string GitPath() {
+      var standard = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"Git","cmd","git.exe");
+      var personal = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","Git","cmd","git.exe");
+      if (File.Exists(standard)) return standard;
+      if (File.Exists(personal)) return personal;
+      foreach (var part in (Environment.GetEnvironmentVariable("PATH")??"").Split(Path.PathSeparator)) {
+        var folder = part.Trim().Trim('"');
+        if (!Regex.IsMatch(folder, @"^[a-zA-Z]:[\\/]") || folder.IndexOfAny(Path.GetInvalidPathChars())!=-1) continue;
+        var candidate = Path.Combine(folder, "git.exe");
+        if (File.Exists(candidate)) return candidate;
+      }
+      throw new FileNotFoundException("请先安装 Git for Windows 和 Git Credential Manager。");
+    }
     void Login() {
       try {
-        var git=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"Git","cmd","git.exe");
+        var git=GitPath();
         var p=new Process();
         p.StartInfo=new ProcessStartInfo(git,"credential-manager github login --username "+Program.Repository.Split('/')[0]+" --browser --force") {
           UseShellExecute=false,CreateNoWindow=true,WindowStyle=ProcessWindowStyle.Hidden
@@ -174,7 +187,8 @@ namespace OBRLibrary {
       try {
         string script=Path.Combine(app,"程序","watch.mjs");
         if (!File.Exists(script)) throw new FileNotFoundException("找不到程序文件。请保留完整的同步程序目录。");
-        string node=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"nodejs","node.exe");
+        string node=Path.Combine(app,"程序","runtime","node.exe");
+        if(!File.Exists(node))node=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"nodejs","node.exe");
         if(!File.Exists(node))node="node.exe";
         var p=new Process();
         p.StartInfo=new ProcessStartInfo(node,"\""+script+"\" --watch "+Program.Repository) {

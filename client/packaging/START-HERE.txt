@@ -1,0 +1,64 @@
+﻿Shopping Cart's Bestiary · Windows x64 · v1.3.0
+================================================
+
+简体中文
+
+1. 完整解压 ZIP 到全新的可写文件夹。请勿在压缩包里直接运行，也不要解压到已有资料库上。
+   保持 Start.exe、插件、敌人数据及自创NPC 的相对位置。启动器会补建缺失的空目录。
+2. 需要 64 位 Windows、.NET Framework 4.8 和带 Git Credential Manager 的 Git for Windows。
+   下载 Git https://gitforwindows.org/
+   已附带 Node.js 22.24.0，无需另装 Node.js、npm 或编译器。
+3. 双击 Start.exe，在首次设置窗口中创建自己的公开仓库副本。
+   https://github.com/normalshoppingcar/dnd-tokens/fork
+   保留 main 分支和仓库现有文件。不能使用空仓库。
+4. 填自己副本的 用户名/仓库名 或完整的 https://github.com/用户名/仓库名 地址。
+   确认公开上传范围后启动。请勿输入密码或令牌。不要把别人的仓库当作自己的副本。
+   如需登录，请右键任务栏托盘中的小书图标，选择「重新登录 GitHub…」，在浏览器里授权。
+5. 检查状态面板里的发布目标，确认无误后再放入可公开的文件。
+   敌人数据\自创敌人\             敌人角色 JSON
+   自创NPC\                      NPC 角色 JSON
+   敌人数据\自创敌人\tokens\Tokens\       棋子
+   敌人数据\自创敌人\tokens\Portraits\    立绘
+
+重要：启动会检查已有内容。有效角色 JSON 和符合条件的图片会进入公开 Git 历史。
+手动配图不限制上传，未配对图片也会公开。私人文件请放在监听范围外。
+关闭状态窗口仍在后台同步。右键托盘选择「退出同步」才会停止。再次运行 Start.exe 即可。
+换仓库请另解压一份，避免把现有文件发到错误的地方。请勿把配好资料的目录重新打包分发。
+
+本地配置  插件\OBR资料库同步\repository.local.txt
+详细说明  插件\OBR资料库同步\使用说明.txt
+OBR Suite 基础 URL  https://raw.githubusercontent.com/你的用户名/你的仓库名/main
+
+English
+
+1. Extract the entire ZIP to a fresh writable directory. Do not run inside the ZIP or overwrite an existing workspace.
+   Keep the folder layout intact. Start.exe can recreate empty library folders.
+2. Use 64-bit Windows with .NET Framework 4.8 and Git for Windows with Git Credential Manager.
+   https://gitforwindows.org/
+   The bundle includes Node.js 22.24.0. No compiler, npm or separate Node installation is needed.
+3. Double-click Start.exe. Use the setup window to fork the library into your own GitHub account.
+   https://github.com/normalshoppingcar/dnd-tokens/fork
+   Use a public fork with main and the original files. Empty repositories are unsupported.
+4. Enter your fork as OWNER/REPO or https://github.com/OWNER/REPO. Never enter a password or token.
+   Confirm the public upload scope. To sign in, right-click the book icon in the Windows tray, select
+   重新登录 GitHub… and authorize Git Credential Manager in your browser. The tray interface is in Chinese.
+5. Verify the destination in the status panel before copying any content.
+   敌人数据\自创敌人\                    Enemy JSON files
+   自创NPC\                              NPC JSON files
+   敌人数据\自创敌人\tokens\Tokens\       Token images
+   敌人数据\自创敌人\tokens\Portraits\    Portrait images
+
+Eligible content is published on startup and after changes, including images with no matching card.
+Use only public files you are authorized to share. Manual pairing does not limit uploads. Local deletion
+does not erase public Git history. Keep private files outside the watched directories.
+Closing the window keeps the client running. Use the tray menu 退出同步 to quit.
+Run Start.exe to reopen. For a different repository, extract a fresh copy. Never redistribute your configured folder.
+
+Local destination file  插件\OBR资料库同步\repository.local.txt
+OBR Suite base URL  https://raw.githubusercontent.com/OWNER/REPO/main
+
+The launcher and desktop app are unsigned. Verify the ZIP against the published .sha256 file.
+Original software license  LICENSE
+Node.js and bundled dependencies  插件\OBR资料库同步\程序\runtime\LICENSE
+WebP preview  插件\OBR资料库同步\程序\webp\LICENSE, NOTICE, libwebp-COPYING
+Source  https://github.com/normalshoppingcar/dnd-tokens/tree/v1.3.0/client

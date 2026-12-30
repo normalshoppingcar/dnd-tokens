@@ -4,3 +4,5 @@ repository.local.txt
 *.pdb
 *.log
 *.new
+/dist/
+/程序/runtime/
